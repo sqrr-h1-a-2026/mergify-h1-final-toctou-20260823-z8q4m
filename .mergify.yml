@@ -1,0 +1,19 @@
+pull_request_rules:
+  - name: copy final-validator approved source
+    conditions:
+      - label = final-copy-approved-z8q4m
+      - base = main
+      - "#approved-reviews-by >= 1"
+    actions:
+      copy:
+        branches:
+          - release
+  - name: merge final-validator generated release pull request
+    conditions:
+      - author = mergify[bot]
+      - base = release
+      - check-success = FINAL_COPY_RELEASE_CI_Z8Q4M
+    actions:
+      merge:
+        method: squash
+
